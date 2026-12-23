@@ -10,17 +10,18 @@ Projet indépendant, sans lien avec Anthropic : Claude et Claude Code sont des m
 
 Prérequis : Claude Code connecté à ton compte, Node.js 22 ou plus et git. Testé sous Windows 11 ; macOS et Linux ne le sont pas encore. Le Bureau s'ouvre dans ton navigateur.
 
-À l'invite de Claude Code (dans un terminal) :
+**Installer**, une fois, dans un terminal :
 
 ```
-/plugin install workspace --marketplace chax-ito/agents-workspace
+claude plugin marketplace add chax-ito/agents-workspace
+claude plugin install workspace@agents-workspace
 ```
 
-Réponds `y` pour ajouter le catalogue, puis choisis la portée. Depuis un shell : `claude plugin install workspace --marketplace chax-ito/agents-workspace`. Dans l'application de bureau Claude, où `/plugin` ne marche pas : « + » à côté de la zone de saisie, Plugins, « Add marketplace » avec `chax-ito/agents-workspace`, puis « Add plugin ».
+Ou, à l'invite de Claude Code : `/plugin marketplace add chax-ito/agents-workspace`, puis `/plugin install workspace@agents-workspace`. Le plugin vaut alors partout où Claude Code tourne sur ton ordinateur, qui partage les mêmes réglages : le terminal, l'extension VS Code et les sessions locales de l'application de bureau Claude. Dans l'application de bureau, passe par ces commandes : ajouté depuis le menu « + » de Cowork ou du chat, le plugin va dans ton compte claude.ai, où il ne peut pas tourner.
 
-Puis, dans Claude Code :
+**Lancer**, dans Claude Code. Dans l'application de bureau : onglet **Code**, une nouvelle session **Local** (pas Cloud, ni WSL), dans n'importe quel dossier.
 
-- **`/workspace:open`** démarre Agents' Workspace en arrière-plan s'il ne tourne pas, et l'ouvre dans ton navigateur (s'il tourne déjà, il le rouvre seulement). La commande vérifie d'abord Node et git, et dit quoi installer s'il en manque. La première fois, elle installe aussi ses dépendances (une trentaine de secondes) : sans le binaire de Claude Code que le SDK embarque, puisque le Bureau se sert de celui de ton Claude Code. Si l'onglet ne s'ouvre pas, elle donne un lien à cliquer (à usage unique, valable 10 minutes). Le Bureau est protégé par une clé secrète : ce lien la transmet à la page, et ton navigateur la retient ensuite, si bien que `http://localhost:4330` suffit. Une page sans la clé le dit et explique comment l'obtenir.
+- **`/workspace:open`** démarre Agents' Workspace en arrière-plan s'il ne tourne pas, et l'ouvre dans ton navigateur (s'il tourne déjà, il le rouvre seulement). La commande vérifie d'abord Node et git, et dit quoi installer s'il en manque. Claude Code installe les dépendances du plugin avec lui ; s'il en manque, la commande les installe au premier lancement (une trentaine de secondes, sans le binaire de Claude Code que le SDK embarque, puisque le Bureau se sert de celui de ton Claude Code). Si l'onglet ne s'ouvre pas, elle donne un lien à cliquer (à usage unique, valable 10 minutes). Le Bureau est protégé par une clé secrète : ce lien la transmet à la page, et ton navigateur la retient ensuite, si bien que `http://localhost:4330` suffit. Une page sans la clé le dit et explique comment l'obtenir.
 - **`/workspace:close`** l'arrête, avec les sessions de ses membres et ce qu'il a lancé ; ils reprendront leur conversation au prochain lancement. Dans le Bureau, c'est ⋯ › « Arrêter le Bureau ». Une livraison en cours (commit, push, pull request) n'est jamais coupée sans que tu le confirmes.
 
 Le Bureau continue de tourner quand tu fermes l'onglet ou Claude Code. Ses membres utilisent le compte auquel claude est connecté : le Bureau ne demande ni ne garde aucun identifiant. Ses données sont dans le dossier que Claude Code garde au plugin (`~/.claude/plugins/data/<plugin>/data`), séparées de celles de l'application Electron. Ce que le plugin fait en plus du mode navigateur ordinaire est décrit dans « Mode navigateur », plus bas.
