@@ -26,7 +26,14 @@ Ou, à l'invite de Claude Code : `/plugin marketplace add chax-ito/agents-worksp
 
 Le Bureau continue de tourner quand tu fermes l'onglet ou Claude Code. Ses membres utilisent le compte auquel claude est connecté : le Bureau ne demande ni ne garde aucun identifiant. Ses données sont dans le dossier que Claude Code garde au plugin (`~/.claude/plugins/data/<plugin>/data`), séparées de celles de l'application Electron. Ce que le plugin fait en plus du mode navigateur ordinaire est décrit dans « Mode navigateur », plus bas.
 
-Mises à jour : `/plugin marketplace update agents-workspace`, puis redémarre le Bureau (`/workspace:close`, `/workspace:open`).
+**Mises à jour.** Pour les recevoir sans y penser, active la mise à jour automatique du catalogue : `/plugin`, onglet Marketplaces, `agents-workspace`, puis active la mise à jour automatique. Elle est désactivée par défaut pour les catalogues qui ne viennent pas d'Anthropic. Claude Code vérifie alors au démarrage d'une session, et la nouvelle version vaut à partir du démarrage suivant. À la main, dans un terminal :
+
+```
+claude plugin marketplace update agents-workspace
+claude plugin update workspace@agents-workspace
+```
+
+Puis, dans une nouvelle session, redémarre le Bureau : `/workspace:close`, puis `/workspace:open`.
 
 ### Depuis le code, en application de bureau (Electron)
 
