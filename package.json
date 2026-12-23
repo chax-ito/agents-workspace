@@ -1,6 +1,6 @@
 {
   "name": "agents-workspace",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Agents' Workspace : une ville en 3D pour piloter des équipes d'agents Claude Code sur ses dépôts git",
   "type": "module",

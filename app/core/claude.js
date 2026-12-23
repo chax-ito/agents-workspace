@@ -24,7 +24,7 @@ export function sessionEnv() {
   for (const key of Object.keys(env)) {
     if (HOST_VARS.test(key) || (HOST_IDENTITY.test(key) && !env.CLAUDE_CODE_OAUTH_TOKEN)) delete env[key];
   }
-  env.CLAUDE_AGENT_SDK_CLIENT_APP = 'agents-workspace/0.1.0';
+  env.CLAUDE_AGENT_SDK_CLIENT_APP = 'agents-workspace/0.1.1';
   // Un échec de démarrage connu (dossier introuvable, CLI trop ancien…) arrive comme un résultat lisible.
   env.CLAUDE_CODE_STARTUP_FAILURE_RESULTS = '1';
   return env;

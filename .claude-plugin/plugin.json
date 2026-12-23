@@ -1,6 +1,6 @@
 {
   "name": "workspace",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Agents' Workspace : une ville en 3D, dans le navigateur, pour piloter des équipes d'agents Claude Code sur tes dépôts git (une tâche par worktree, relecture avant livraison, support Jira, archives).",
   "author": {
     "name": "Agents' Workspace"
