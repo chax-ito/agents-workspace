@@ -117,9 +117,11 @@ function applyTheme(dark) {
 }
 applyTheme(isDark());
 onThemeChange(applyTheme);
-function applyHour(hour = worldClock.hour(), manual = worldClock.isManual()) {
+// Tant que le chef n'a rien choisi, l'heure par défaut de l'univers (la Mégapole : minuit), sinon celle du PC.
+worldClock.setDefault(univers.defaultHour ?? null);
+function applyHour(hour = worldClock.hour(), manual = worldClock.isManual(), mode = worldClock.mode()) {
   if (world.setHour) world.setHour(hour); else world.setNight(isNightHour(hour));
-  hud.setHour(hour, manual);
+  hud.setHour(hour, mode);
 }
 applyHour();
 worldClock.onChange(applyHour);

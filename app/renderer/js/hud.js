@@ -488,15 +488,17 @@ export function createHud(root, { projects, tasks, onDecision, onSelect, onPerso
   hourRange.addEventListener('input', () => { hourDragging = true; onHour?.(Number(hourRange.value)); });
   hourRange.addEventListener('change', () => { hourDragging = false; });
   $('#hour-now', root).addEventListener('click', () => onHour?.(null));
-  // L'heure montrée (manual : réglée à la main ; sinon, celle du PC).
-  function setHour(hour, manual) {
+  // L'heure montrée. mode : 'manual' (réglée à la main), 'pc' (celle du PC) ou 'default' (celle de l'univers, tant
+  // que le chef n'a rien choisi).
+  function setHour(hour, mode) {
     const text = formatHour(hour), dark = nightOf(hour) >= 0.5;
+    const how = mode === 'manual' ? 'réglée à la main' : mode === 'default' ? `l’heure par défaut ${univers.words.place?.of ?? 'de cet univers'}` : 'l’heure de ton PC';
     hourBtn.textContent = `${dark ? '☾' : '☀'} ${text}`;
-    hourBtn.title = `Heure du monde : ${text}, ${manual ? 'réglée à la main' : 'celle de ton PC'}. Clic : la régler`;
-    hourBtn.classList.toggle('manual', manual);
+    hourBtn.title = `Heure du monde : ${text}, ${how}. Clic : la régler`;
+    hourBtn.classList.toggle('manual', mode === 'manual');
     $('#hour-val', root).textContent = text;
-    $('#hour-mode', root).textContent = manual ? 'Réglée à la main' : 'L’heure de ton PC';
-    $('#hour-now', root).disabled = !manual;
+    $('#hour-mode', root).textContent = upperFirst(how);
+    $('#hour-now', root).disabled = mode === 'pc';
     if (!hourDragging) hourRange.value = String(Math.round(hour * 4) / 4);
   }
   // Notifications : 🔔 activées, 🔕 coupées. perm : autorisation du navigateur (mode navigateur).

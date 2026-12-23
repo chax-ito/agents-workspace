@@ -68,3 +68,37 @@ test('un réglage illisible est ignoré', () => {
   assert.equal(c.isManual(), false);
   assert.equal(c.hour(), 9);
 });
+
+test('l’heure par défaut d’un univers (la Mégapole : minuit), tant que le chef n’a rien choisi', () => {
+  const storage = memory();
+  const now = () => new Date(2026, 11, 23, 16, 5);
+  const c = createClock({ storage, now, fallback: 0 });
+  assert.equal(c.mode(), 'default');
+  assert.equal(c.hour(), 0);
+  assert.equal(c.isManual(), false);
+  const seen = [];
+  c.onChange((h, manual, mode) => seen.push([h, manual, mode]));
+  // « Maintenant » : l'heure du PC, et ce choix est retenu (au rechargement, plus de minuit).
+  c.set(null);
+  assert.equal(c.hour(), 16 + 5 / 60);
+  assert.equal(createClock({ storage, now, fallback: 0 }).mode(), 'pc');
+  // Réglée à la main : retenue aussi, et prioritaire sur l'heure par défaut.
+  c.set(21.5);
+  assert.equal(createClock({ storage, now, fallback: 0 }).hour(), 21.5);
+  assert.deepEqual(seen, [[16 + 5 / 60, false, 'pc'], [21.5, true, 'manual']]);
+});
+
+test('sans heure par défaut, l’horloge suit le PC ; l’heure par défaut peut être donnée après coup', () => {
+  const now = () => new Date(2026, 11, 23, 9, 30);
+  const c = createClock({ storage: memory(), now });
+  assert.equal(c.mode(), 'pc');
+  assert.equal(c.hour(), 9.5);
+  c.setDefault(0);
+  assert.equal(c.mode(), 'default');
+  assert.equal(c.hour(), 0);
+  c.setDefault(null);
+  assert.equal(c.mode(), 'pc');
+  // Une heure par défaut hors bornes est ramenée dans la journée ; une illisible est ignorée.
+  assert.equal(createClock({ storage: memory(), now, fallback: 24 }).hour(), 0);
+  assert.equal(createClock({ storage: memory(), now, fallback: 'minuit' }).mode(), 'pc');
+});

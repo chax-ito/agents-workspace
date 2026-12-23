@@ -36,6 +36,8 @@ export const PLACES = [
 export default {
   id: 'megapole',
   name: 'Mégapole',
+  // L'heure du monde tant que le chef n'en a pas choisi une (heure.js) : minuit, la ville sous ses néons.
+  defaultHour: 0,
   words: {
     brand: 'Secteur 9',
     place: { of: 'du secteur', in: 'dans le secteur' },
