@@ -35,13 +35,16 @@ const v3 = ([x, z], y = 0) => new V3(x, y, z);
 const towardRoad = (p, side) => Math.atan2(-side * p.nx, -side * p.nz);
 
 // Où se croisent deux rues (première intersection de leurs lignes médianes).
+const EPS = 1e-6;
 function crossing(ka, kb) {
   for (const a of segments(ka)) for (const b of segments(kb)) {
     const den = a.ux * b.uz - a.uz * b.ux;
     if (Math.abs(den) < 1e-6) continue;
     const dx = b.ax - a.ax, dz = b.az - a.az;
     const t = (dx * b.uz - dz * b.ux) / den, u = (dx * a.uz - dz * a.ux) / den;
-    if (t >= 0 && t <= a.L && u >= 0 && u <= b.L) return { x: a.ax + a.ux * t, z: a.az + a.uz * t, sa: a.s0 + t, sb: b.s0 + u };
+    // Une petite tolérance : la rue du Métro coude pile sur l'axe du boulevard, le croisement tombe donc au bout d'un
+    // segment, et Firefox n'arrondit pas sin et cos comme Chromium (sans elle, il ne le trouvait pas).
+    if (t >= -EPS && t <= a.L + EPS && u >= -EPS && u <= b.L + EPS) return { x: a.ax + a.ux * t, z: a.az + a.uz * t, sa: a.s0 + t, sb: b.s0 + u };
   }
   return null;
 }
