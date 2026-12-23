@@ -1,0 +1,121 @@
+/* Univers « Mégapole » : l'interface prend l'allure d'un affichage tête haute. Panneaux sombres et translucides
+   bordés de néon violet, coins coupés en lumière, titres en chasse fixe et capitales espacées, étiquettes des
+   personnages façon réalité augmentée. Le jour, une version claire « chrome » aux mêmes accents.
+   Les couleurs d'état (bleu, or, vermillon, vert) restent celles du Bureau : rien ici ne les remplace. */
+
+/* ---------- Couleurs : jour (clair), puis nuit (sombre) ---------- */
+:root[data-univers="megapole"] {
+  --neon: #8B5CF6; --neon-2: #DB2777; --neon-soft: rgba(139, 92, 246, .35);
+  --ink: #1C1630; --muted: #675F84; --line: #D8D1EA; --panel: #F7F5FC; --bg: #E6E2F0;
+  --surface: #FBFAFE; --surface-2: #F1EEF8; --hover: #EEEAF7; --hover-2: #E7E2F3;
+  --field-line: #CFC6E4; --field-line-2: #B9AED6; --glass: rgba(247, 245, 252, .9);
+  --primary-bg: #2A1F4A; --primary-ink: #FFFFFF; --primary-hover: #3D2E6B;
+  --shadow: 0 1px 2px rgba(42, 31, 74, .08), 0 8px 24px rgba(42, 31, 74, .14);
+  --radius: 6px;
+  --mono: Consolas, "Cascadia Mono", "Courier New", monospace;
+}
+:root[data-univers="megapole"][data-theme="dark"] {
+  --neon: #A78BFA; --neon-2: #F9A8D4; --neon-soft: rgba(167, 139, 250, .45);
+  --ink: #ECE7FF; --muted: #A69DC8; --line: #2E2648; --panel: rgba(14, 11, 26, .94); --bg: #07050D;
+  --surface: #161227; --surface-2: #1B162F; --hover: #221B3B; --hover-2: #2A2249;
+  --field-line: #3A3062; --field-line-2: #51458A; --glass: rgba(14, 11, 26, .9);
+  --primary-bg: #C4B5FD; --primary-ink: #0E0B1A; --primary-hover: #DDD3FF;
+  --shadow: 0 0 0 1px rgba(167, 139, 250, .12), 0 8px 28px rgba(0, 0, 0, .55), 0 0 22px rgba(139, 92, 246, .12);
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-univers="megapole"]:not([data-theme="light"]) {
+    --neon: #A78BFA; --neon-2: #F9A8D4; --neon-soft: rgba(167, 139, 250, .45);
+    --ink: #ECE7FF; --muted: #A69DC8; --line: #2E2648; --panel: rgba(14, 11, 26, .94); --bg: #07050D;
+    --surface: #161227; --surface-2: #1B162F; --hover: #221B3B; --hover-2: #2A2249;
+    --field-line: #3A3062; --field-line-2: #51458A; --glass: rgba(14, 11, 26, .9);
+    --primary-bg: #C4B5FD; --primary-ink: #0E0B1A; --primary-hover: #DDD3FF;
+    --shadow: 0 0 0 1px rgba(167, 139, 250, .12), 0 8px 28px rgba(0, 0, 0, .55), 0 0 22px rgba(139, 92, 246, .12);
+  }
+}
+
+/* ---------- Panneaux : coin coupé lumineux en haut à gauche, fine trame ---------- */
+:root[data-univers="megapole"] .panel,
+:root[data-univers="megapole"] .modal-card {
+  border-color: var(--line);
+  background-image:
+    linear-gradient(135deg, var(--neon) 0 7px, transparent 7px),
+    linear-gradient(315deg, var(--neon-soft) 0 5px, transparent 5px),
+    repeating-linear-gradient(0deg, rgba(139, 92, 246, .035) 0 1px, transparent 1px 3px);
+}
+:root[data-univers="megapole"] .topbar { border-bottom: 1px solid var(--neon-soft); box-shadow: var(--shadow), 0 1px 0 var(--neon-soft); }
+:root[data-univers="megapole"] .brand strong { font-family: var(--mono); text-transform: uppercase; letter-spacing: .14em; font-size: 14px; }
+:root[data-univers="megapole"] .brand strong::before { content: '▮ '; color: var(--neon-2); }
+:root[data-univers="megapole"] .nav-place { font-family: var(--mono); text-transform: uppercase; letter-spacing: .12em; font-size: 13px; }
+:root[data-univers="megapole"] .nav-where { color: var(--neon-2); }
+:root[data-univers="megapole"] .inbox h2 { font-family: var(--mono); text-transform: uppercase; letter-spacing: .1em; font-size: 13px; }
+
+/* ---------- Boutons et compteurs ---------- */
+:root[data-univers="megapole"] .btn { border-radius: 3px; }
+:root[data-univers="megapole"] .btn:hover { border-color: var(--neon); box-shadow: 0 0 0 1px var(--neon-soft), 0 0 12px var(--neon-soft); }
+:root[data-univers="megapole"] .btn.primary { font-family: var(--mono); text-transform: uppercase; letter-spacing: .06em; font-size: 12px; box-shadow: 0 0 14px var(--neon-soft); }
+:root[data-univers="megapole"] .more-menu,
+:root[data-univers="megapole"] .tb-row,
+:root[data-univers="megapole"] .tb-m { border-radius: 3px; }
+:root[data-univers="megapole"] .tb-pill { border-radius: 3px; font-family: var(--mono); text-transform: uppercase; letter-spacing: .05em; }
+:root[data-univers="megapole"] .badge { border-radius: 3px; font-family: var(--mono); }
+:root[data-univers="megapole"] .card { border-radius: 4px; }
+:root[data-univers="megapole"] .card code,
+:root[data-univers="megapole"] .cost { font-family: var(--mono); }
+
+/* ---------- Étiquettes des personnages : réalité augmentée ---------- */
+:root[data-univers="megapole"] .tag {
+  border-radius: 2px; background: rgba(14, 11, 26, .82); color: #ECE7FF;
+  border: 1px solid rgba(196, 181, 253, .55); box-shadow: 0 0 10px rgba(139, 92, 246, .35);
+  font-family: var(--mono); font-weight: 600; letter-spacing: .02em;
+}
+:root[data-univers="megapole"] .tag::before,
+:root[data-univers="megapole"] .tag::after { content: ''; position: absolute; width: 5px; height: 5px; border: 1.5px solid #F9A8D4; pointer-events: none; }
+:root[data-univers="megapole"] .tag::before { left: -3px; top: -3px; border-right: 0; border-bottom: 0; }
+:root[data-univers="megapole"] .tag::after { right: -3px; bottom: -3px; border-left: 0; border-top: 0; }
+:root[data-univers="megapole"] .tag.boss { background: #F9A8D4; color: #0E0B1A; border-color: #F9A8D4; }
+:root[data-univers="megapole"] .tag.selected { box-shadow: 0 0 0 2px #C4B5FD, 0 0 16px rgba(139, 92, 246, .7); }
+:root[data-univers="megapole"] .tag-bubble { border-radius: 3px; font-family: var(--mono); }
+
+/* ---------- Bulles, notifications ---------- */
+:root[data-univers="megapole"] .toast { border-radius: 3px; border-left: 3px solid var(--neon); }
+:root[data-univers="megapole"] .tooltip { border-radius: 3px; font-family: var(--mono); }
+:root[data-univers="megapole"] ::-webkit-scrollbar { width: 8px; height: 8px; }
+:root[data-univers="megapole"] ::-webkit-scrollbar-thumb { background: var(--field-line-2); border-radius: 4px; }
+:root[data-univers="megapole"] ::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- Enseignes des lieux (dans la scène) ---------- */
+:root[data-univers="megapole"] .zone-label {
+  background: #0E0C1C; color: #F4F0FF; border: 1.5px solid var(--project); border-radius: 3px;
+  font-family: var(--mono);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .5), 0 0 14px var(--project), inset 0 0 10px rgba(139, 92, 246, .25);
+}
+:root[data-univers="megapole"] .zone-label:hover { box-shadow: 0 0 0 2px var(--project), 0 0 20px var(--project); }
+:root[data-univers="megapole"] .zone-label .zone-name { text-transform: uppercase; letter-spacing: .08em; text-shadow: 0 0 6px var(--project); }
+:root[data-univers="megapole"] .zone-label .zone-sub { color: #C4B5FD; opacity: 1; }
+:root[data-univers="megapole"] .bld-badge .bld-wait { font-size: 9.5px; line-height: 1.25; color: #FDE68A; letter-spacing: .02em; }
+:root[data-univers="megapole"] .zone-label .wt-chip { background: #1F1B33; color: #E9D5FF; font-family: 'Segoe UI', system-ui, sans-serif; }
+/* Au-dessus des bâtiments de la ville (lieux et services) : des enseignes compactes, qui ne masquent pas les toits. */
+:root[data-univers="megapole"] .zone-label.bld-badge {
+  padding: 2px 7px 3px; border-width: 1px; gap: 0;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .45), 0 0 7px var(--project), inset 0 0 6px rgba(139, 92, 246, .2);
+}
+:root[data-univers="megapole"] .zone-label.bld-badge:hover { box-shadow: 0 0 0 1.5px var(--project), 0 0 12px var(--project); }
+:root[data-univers="megapole"] .bld-badge .zone-name { font-size: 11px; letter-spacing: .06em; line-height: 1.25; }
+:root[data-univers="megapole"] .bld-badge .zone-sub { font-size: 9.5px; line-height: 1.2; }
+:root[data-univers="megapole"] .bld-badge .bld-states { gap: 6px; margin: 1px 0 0; }
+:root[data-univers="megapole"] .bld-badge .bld-st { font-size: 10px; gap: 2px; }
+:root[data-univers="megapole"] .bld-badge .bld-st svg { width: 11px; height: 11px; }
+:root[data-univers="megapole"] .bld-badge .zone-rel { gap: 3px; margin: 1px 0; }
+:root[data-univers="megapole"] .bld-badge .stamp { font-size: 8.5px; padding: 0 4px; border-width: 1px; }
+:root[data-univers="megapole"] .bld-badge .zone-wts { gap: 3px; margin: 2px 0 1px; }
+:root[data-univers="megapole"] .bld-badge .wt-chip { font-size: 9.5px; padding: 0 6px 0 5px; }
+:root[data-univers="megapole"] .bld-badge::after { bottom: -5px; margin-left: -5px; border-width: 5px; border-bottom: 0; }
+:root[data-univers="megapole"] .place-label {
+  background: rgba(14, 12, 28, .88); color: #E9D5FF; border: 1px solid #8B5CF6; border-radius: 2px;
+  font-family: var(--mono); box-shadow: 0 0 8px rgba(139, 92, 246, .55);
+}
+:root[data-univers="megapole"] .place-label.subtle { color: #C4B5FD; }
+
+/* La porte de la pièce : « Sortir » se lit comme une sortie (trait plein, néon), pas comme un poste libre. */
+.desk-plus.exit-door button { border-style: solid; border-color: var(--neon); color: var(--ink); letter-spacing: .04em; }
+.desk-plus.exit-door button:hover { box-shadow: 0 0 12px var(--neon-soft); }

@@ -1,0 +1,27 @@
+/* Univers « Les Alizés » : un habillage léger. Les panneaux restent ceux du Bureau ; le titre, les boutons principaux et
+   les enseignes des services prennent les couleurs de l'île (bougainvillier, ardoise, verre de mer).
+   Les couleurs d'état (bleu, or, vermillon, vert) restent celles du Bureau : rien ici ne les remplace. */
+
+:root[data-univers="alizes"] {
+  --primary-bg: #8E3A63; --primary-ink: #FFFFFF; --primary-hover: #A8457A;
+}
+:root[data-univers="alizes"][data-theme="dark"] {
+  --primary-bg: #E7A9B8; --primary-ink: #2A1420; --primary-hover: #F1C2CD;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-univers="alizes"]:not([data-theme="light"]) {
+    --primary-bg: #E7A9B8; --primary-ink: #2A1420; --primary-hover: #F1C2CD;
+  }
+}
+
+/* Le nom de l'île, dans la barre du haut. */
+:root[data-univers="alizes"] .brand strong { color: #8E3A63; letter-spacing: .01em; }
+:root[data-univers="alizes"][data-theme="dark"] .brand strong { color: #E7A9B8; }
+@media (prefers-color-scheme: dark) {
+  :root[data-univers="alizes"]:not([data-theme="light"]) .brand strong { color: #E7A9B8; }
+}
+
+/* Les enseignes des services : le poste de secours, le phare, l'office du tourisme. */
+:root[data-univers="alizes"] .svc-badge.svc-commissariat { --project: #46606A; }
+:root[data-univers="alizes"] .svc-badge.svc-controle { --project: #3F4B5E; }
+:root[data-univers="alizes"] .svc-badge.svc-bibliotheque { --project: #8E3A63; }

@@ -1,0 +1,105 @@
+/* Univers « Quai 0 » : l’affichage tête haute de Mégapole, passé sous terre. Mêmes panneaux translucides, coins
+   coupés en lumière, titres en chasse fixe et étiquettes façon réalité augmentée, mais en rubis et ultraviolet.
+   Les couleurs d’état (bleu, or, vermillon, vert) restent celles du Bureau : rien ici ne les remplace.
+   (Repris de megapole/style.css, couleurs changées.) */
+
+/* ---------- Couleurs : jour (clair), puis nuit (sombre) ---------- */
+:root[data-univers="quai-zero"] {
+  --neon: #FF3D7F; --neon-2: #7C5CE6; --neon-soft: rgba(255, 61, 127, .35);
+  --ink: #24141C; --muted: #7A5F6E; --line: #E6D7DE; --panel: #FAF6F8; --bg: #EDE6EA;
+  --surface: #FDFBFC; --surface-2: #F6F0F3; --hover: #F3ECEF; --hover-2: #EEE5E9;
+  --field-line: #DDCBD4; --field-line-2: #C9AFBD; --glass: rgba(247, 245, 252, .9);
+  --primary-bg: #3A1426; --primary-ink: #FFFFFF; --primary-hover: #5A1E3A;
+  --shadow: 0 1px 2px rgba(58, 20, 38, .08), 0 8px 24px rgba(58, 20, 38, .14);
+  --radius: 6px;
+  --mono: Consolas, "Cascadia Mono", "Courier New", monospace;
+}
+:root[data-univers="quai-zero"][data-theme="dark"] {
+  --neon: #FF7FA8; --neon-2: #9D7BFF; --neon-soft: rgba(255, 127, 168, .45);
+  --ink: #F6ECEF; --muted: #C49AAE; --line: #3A2230; --panel: rgba(20, 9, 14, .94); --bg: #070406;
+  --surface: #1A1016; --surface-2: #20131A; --hover: #2A1822; --hover-2: #34202B;
+  --field-line: #4A2A3A; --field-line-2: #6A3650; --glass: rgba(20, 9, 14, .9);
+  --primary-bg: #FFC2D6; --primary-ink: #140910; --primary-hover: #FFD6E3;
+  --shadow: 0 0 0 1px rgba(255, 127, 168, .12), 0 8px 28px rgba(0, 0, 0, .55), 0 0 22px rgba(255, 61, 127, .12);
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-univers="quai-zero"]:not([data-theme="light"]) {
+    --neon: #FF7FA8; --neon-2: #9D7BFF; --neon-soft: rgba(255, 127, 168, .45);
+    --ink: #F6ECEF; --muted: #C49AAE; --line: #3A2230; --panel: rgba(20, 9, 14, .94); --bg: #070406;
+    --surface: #1A1016; --surface-2: #20131A; --hover: #2A1822; --hover-2: #34202B;
+    --field-line: #4A2A3A; --field-line-2: #6A3650; --glass: rgba(20, 9, 14, .9);
+    --primary-bg: #FFC2D6; --primary-ink: #140910; --primary-hover: #FFD6E3;
+    --shadow: 0 0 0 1px rgba(255, 127, 168, .12), 0 8px 28px rgba(0, 0, 0, .55), 0 0 22px rgba(255, 61, 127, .12);
+  }
+}
+
+/* ---------- Panneaux : coin coupé lumineux en haut à gauche, fine trame ---------- */
+:root[data-univers="quai-zero"] .panel,
+:root[data-univers="quai-zero"] .modal-card {
+  border-color: var(--line);
+  background-image:
+    linear-gradient(135deg, var(--neon) 0 7px, transparent 7px),
+    linear-gradient(315deg, var(--neon-soft) 0 5px, transparent 5px),
+    repeating-linear-gradient(0deg, rgba(255, 61, 127, .035) 0 1px, transparent 1px 3px);
+}
+:root[data-univers="quai-zero"] .topbar { border-bottom: 1px solid var(--neon-soft); box-shadow: var(--shadow), 0 1px 0 var(--neon-soft); }
+:root[data-univers="quai-zero"] .brand strong { font-family: var(--mono); text-transform: uppercase; letter-spacing: .14em; font-size: 14px; }
+:root[data-univers="quai-zero"] .brand strong::before { content: '▮ '; color: var(--neon-2); }
+:root[data-univers="quai-zero"] .nav-place { font-family: var(--mono); text-transform: uppercase; letter-spacing: .12em; font-size: 13px; }
+:root[data-univers="quai-zero"] .nav-where { color: var(--neon-2); }
+:root[data-univers="quai-zero"] .inbox h2 { font-family: var(--mono); text-transform: uppercase; letter-spacing: .1em; font-size: 13px; }
+
+/* ---------- Boutons et compteurs ---------- */
+:root[data-univers="quai-zero"] .btn { border-radius: 3px; }
+:root[data-univers="quai-zero"] .btn:hover { border-color: var(--neon); box-shadow: 0 0 0 1px var(--neon-soft), 0 0 12px var(--neon-soft); }
+:root[data-univers="quai-zero"] .btn.primary { font-family: var(--mono); text-transform: uppercase; letter-spacing: .06em; font-size: 12px; box-shadow: 0 0 14px var(--neon-soft); }
+:root[data-univers="quai-zero"] .more-menu,
+:root[data-univers="quai-zero"] .tb-row,
+:root[data-univers="quai-zero"] .tb-m { border-radius: 3px; }
+:root[data-univers="quai-zero"] .tb-pill { border-radius: 3px; font-family: var(--mono); text-transform: uppercase; letter-spacing: .05em; }
+:root[data-univers="quai-zero"] .badge { border-radius: 3px; font-family: var(--mono); }
+:root[data-univers="quai-zero"] .card { border-radius: 4px; }
+:root[data-univers="quai-zero"] .card code,
+:root[data-univers="quai-zero"] .cost { font-family: var(--mono); }
+
+/* ---------- Étiquettes des personnages : réalité augmentée ---------- */
+:root[data-univers="quai-zero"] .tag {
+  border-radius: 2px; background: rgba(20, 9, 14, .82); color: #F6ECEF;
+  border: 1px solid rgba(255, 194, 214, .55); box-shadow: 0 0 10px rgba(255, 61, 127, .35);
+  font-family: var(--mono); font-weight: 600; letter-spacing: .02em;
+}
+:root[data-univers="quai-zero"] .tag::before,
+:root[data-univers="quai-zero"] .tag::after { content: ''; position: absolute; width: 5px; height: 5px; border: 1.5px solid #9D7BFF; pointer-events: none; }
+:root[data-univers="quai-zero"] .tag::before { left: -3px; top: -3px; border-right: 0; border-bottom: 0; }
+:root[data-univers="quai-zero"] .tag::after { right: -3px; bottom: -3px; border-left: 0; border-top: 0; }
+:root[data-univers="quai-zero"] .tag.boss { background: #9D7BFF; color: #140910; border-color: #9D7BFF; }
+:root[data-univers="quai-zero"] .tag.selected { box-shadow: 0 0 0 2px #FFC2D6, 0 0 16px rgba(255, 61, 127, .7); }
+:root[data-univers="quai-zero"] .tag-bubble { border-radius: 3px; font-family: var(--mono); }
+
+/* ---------- Bulles, notifications ---------- */
+:root[data-univers="quai-zero"] .toast { border-radius: 3px; border-left: 3px solid var(--neon); }
+:root[data-univers="quai-zero"] .tooltip { border-radius: 3px; font-family: var(--mono); }
+:root[data-univers="quai-zero"] ::-webkit-scrollbar { width: 8px; height: 8px; }
+:root[data-univers="quai-zero"] ::-webkit-scrollbar-thumb { background: var(--field-line-2); border-radius: 4px; }
+:root[data-univers="quai-zero"] ::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- Enseignes des lieux (dans la scène) ---------- */
+:root[data-univers="quai-zero"] .zone-label {
+  background: #140A10; color: #F4F0FF; border: 1.5px solid var(--project); border-radius: 3px;
+  font-family: var(--mono);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .5), 0 0 14px var(--project), inset 0 0 10px rgba(255, 61, 127, .25);
+}
+:root[data-univers="quai-zero"] .zone-label:hover { box-shadow: 0 0 0 2px var(--project), 0 0 20px var(--project); }
+:root[data-univers="quai-zero"] .zone-label .zone-name { text-transform: uppercase; letter-spacing: .08em; text-shadow: 0 0 6px var(--project); }
+:root[data-univers="quai-zero"] .zone-label .zone-sub { color: #FFC2D6; opacity: 1; }
+:root[data-univers="quai-zero"] .bld-badge .bld-wait { font-size: 9.5px; line-height: 1.25; color: #FFE4A8; letter-spacing: .02em; }
+:root[data-univers="quai-zero"] .zone-label .wt-chip { background: #2A1520; color: #FFE4EC; font-family: 'Segoe UI', system-ui, sans-serif; }
+:root[data-univers="quai-zero"] .place-label {
+  background: rgba(20, 10, 16, .88); color: #FFE4EC; border: 1px solid #FF3D7F; border-radius: 2px;
+  font-family: var(--mono); box-shadow: 0 0 8px rgba(255, 61, 127, .55);
+}
+:root[data-univers="quai-zero"] .place-label.subtle { color: #FFC2D6; }
+
+/* La porte de la pièce : « Sortir » se lit comme une sortie (trait plein, néon), pas comme un poste libre. */
+.desk-plus.exit-door button { border-style: solid; border-color: var(--neon); color: var(--ink); letter-spacing: .04em; }
+.desk-plus.exit-door button:hover { box-shadow: 0 0 12px var(--neon-soft); }

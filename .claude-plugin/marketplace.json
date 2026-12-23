@@ -1,0 +1,14 @@
+{
+  "name": "agents-workspace",
+  "owner": {
+    "name": "Agents' Workspace"
+  },
+  "description": "Agents' Workspace : piloter des équipes d'agents Claude Code depuis une ville en 3D.",
+  "plugins": [
+    {
+      "name": "workspace",
+      "source": "./",
+      "description": "Une ville en 3D, dans le navigateur, pour piloter des équipes d'agents Claude Code sur tes dépôts git."
+    }
+  ]
+}
