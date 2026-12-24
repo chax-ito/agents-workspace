@@ -16,6 +16,7 @@ import { univers, upperFirst, noms } from './univers/index.js';
 import { formatHour, nightOf } from './heure.js';
 import { inboxOf, unread, remindChoices } from './inbox.js';
 import { createTableau, waitText } from './tableau.js';
+import { createVisite, etapes } from './visite.js';
 
 // Les mots qui nomment le lieu (« du secteur », « un lieu »…) viennent de l'univers.
 const { place, zone } = univers.words;
@@ -407,6 +408,7 @@ export function createHud(root, { projects, tasks, onDecision, onSelect, onPerso
             <hr>
             <button class="more-item" role="menuitem" id="btn-notify" aria-pressed="true"></button>
             <button class="more-item" role="menuitem" id="btn-theme" aria-pressed="false"></button>
+            <button class="more-item" role="menuitem" id="btn-visite" title="Une minute pour découvrir le Bureau : tâches, membres, demandes, services">Visite guidée</button>
             ${surfaces.length > 1 ? `<hr><span class="more-head">Univers</span>${surfaces.map((u) => `<button class="more-item" role="menuitemradio" aria-checked="${u.id === current}" data-univers="${esc(u.id)}" title="${u.id === current ? 'L’univers ouvert' : `Passer dans l’univers ${esc(u.name)} : les mêmes tâches et les mêmes membres, un autre décor`}">${u.id === current ? '✓ ' : ''}${esc(u.name)}</button>`).join('')}` : ''}
             ${onStop ? '<hr><button class="more-item" role="menuitem" id="btn-stop" title="Arrêter le serveur du Bureau, ses sessions et ce qu’il a lancé (il se relance par /workspace:open dans Claude Code)">⏻ Arrêter le Bureau</button>' : ''}
           </div></div></div>
@@ -470,6 +472,7 @@ export function createHud(root, { projects, tasks, onDecision, onSelect, onPerso
   menuItem('#btn-skills', onSkills);
   menuItem('#btn-theme', onTheme);
   menuItem('#btn-notify', onNotifications);
+  menuItem('#btn-visite', () => startVisite());
   if (onStop) menuItem('#btn-stop', onStop);
   for (const b of moreMenu.querySelectorAll('[data-univers]')) {
     b.addEventListener('click', (e) => { e.currentTarget.blur(); setMenu(false); if (b.dataset.univers !== current) onUnivers?.(b.dataset.univers); });
@@ -2795,8 +2798,20 @@ export function createHud(root, { projects, tasks, onDecision, onSelect, onPerso
     if (m.dataset.kind === 'release' && m.dataset.agent === id && !isModalBusy() && !isModalFinished()) closeRecruit();
   }
 
+  // La visite guidée (visite.js) : d'elle-même à la première ouverture (main.js), ou par le menu ⋯. L'étape du menu
+  // l'ouvre ; la fin le referme. Sans tâche, la dernière étape propose d'ouvrir la première.
+  let store = null;
+  try { store = localStorage; } catch { /* stockage indisponible */ }
+  const visite = createVisite(root, { storage: store, onStep: (step) => setMenu(!!step?.menu) });
+  function startVisite() {
+    if (isModalOpen()) return false;
+    visite.start(etapes({ words: univers.words, services: SVC, simulated: curMode !== 'real', canStop: !!onStop, univers: surfaces.length > 1 }),
+      { finale: tasks.length ? null : { label: 'Ouvrir ma première tâche', run: () => onNewTask() } });
+    return true;
+  }
+
   return {
-    render, setThemeButton, setHour, setNotifyButton, showPerson, addLog, focusReply, openViewer, workChanged, openBranches, openProcesses, processesChanged, setProcessInfo, urlsForWorktree, toast, tooltip, openRecruit, closeRecruit, isModalOpen, setMode, setCost, setLimits,
+    render, setThemeButton, startVisite, setHour, setNotifyButton, showPerson, addLog, focusReply, openViewer, workChanged, openBranches, openProcesses, processesChanged, setProcessInfo, urlsForWorktree, toast, tooltip, openRecruit, closeRecruit, isModalOpen, setMode, setCost, setLimits,
     openDelivery, isModalBusy, openRelease, openProject, openProjects, openNewTask, openTask, forgetProject, forgetTask, forgetAgent, taskChanged,
     openPanel, openArchives, openRelecture, openControle, openSkills, openSupport, openTableau, panelChanged,
   };

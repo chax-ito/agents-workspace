@@ -451,3 +451,24 @@ mark.msk { background: color-mix(in srgb, var(--sp-accent) 18%, transparent); co
 .tk-waitform input { flex: 1; min-width: 260px; font: inherit; font-size: 13px; border: 1px solid var(--field-line); border-radius: 6px; padding: 4px 8px; background: var(--panel); color: var(--ink); }
 .tk-waitform select { font: inherit; font-size: 13px; border: 1px solid var(--field-line); border-radius: 6px; padding: 4px 6px; background: var(--panel); color: var(--ink); }
 .tk-waitform p { flex-basis: 100%; margin: 0; }
+
+/* ---------- La visite guidée (visite.js) ----------
+   Un voile sur tout le Bureau, percé autour de l'élément expliqué ; la bulle à côté. Le voile arrête les clics. */
+.visite { position: absolute; inset: 0; z-index: 20; pointer-events: auto; }
+.visite-spot { position: absolute; border-radius: 12px; box-shadow: 0 0 0 200vmax rgba(10, 12, 18, .58); outline: 2px solid rgba(255, 255, 255, .85); outline-offset: 0; pointer-events: none; transition: left .28s ease, top .28s ease, width .28s ease, height .28s ease; }
+.visite-spot.none { outline: none; }
+.visite-card { position: absolute; width: 360px; max-width: calc(100vw - 24px); padding: 14px 16px 12px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 20px 60px rgba(10, 12, 18, .35); transition: left .28s ease, top .28s ease; }
+.visite-card[data-side="center"] { width: 420px; }
+.visite-head { display: flex; align-items: center; justify-content: space-between; margin: -4px -6px -2px 0; }
+.visite-count { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.visite-card h2 { margin: 0; font-size: 17px; }
+.visite-body p { margin: 0 0 6px; font-size: 13.5px; line-height: 1.5; }
+.visite-body p:last-child { margin-bottom: 0; }
+.visite-body code { font-size: 12px; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+.visite-dots { display: flex; gap: 5px; justify-content: center; margin-top: 2px; }
+.visite-dots span { width: 6px; height: 6px; border-radius: 50%; background: var(--line); }
+.visite-dots span.on { background: var(--ink); }
+.visite-actions { display: flex; align-items: center; gap: 8px; }
+.visite-actions .grow { flex: 1; }
+.visite-actions .btn { white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .visite-spot, .visite-card { transition: none; } }

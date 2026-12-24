@@ -19,6 +19,7 @@ import { filesLabel } from './attach.js';
 import { signature, notificationFor, notificationsOn, setNotificationsOn, inSight } from './notifications.js';
 import { createBreaks } from './breaks.js';
 import { stampHtml } from './relpanel.js';
+import { aLancer } from './visite.js';
 
 const V3 = THREE.Vector3;
 const world = createWorld(document.getElementById('scene'), univers);
@@ -1920,6 +1921,7 @@ let ready = false;
 const early = [];
 bridge.on((event, payload) => (ready ? handleEvent(event, payload) : early.push([event, payload])));
 
+let etatLu = false;
 try {
   const state = await bridge.call('getState');
   // L'univers doit prévoir autant de places que le cœur en autorise (vérifié aussi par univers.test.js).
@@ -1945,6 +1947,7 @@ try {
   refreshMethode();
   hud.setCost(state.costToday);
   if (state.warning) hud.toast(state.warning);
+  etatLu = true;
 } catch (e) {
   hud.toast(`Impossible de joindre le cœur de l’application : ${e.message}`);
 }
@@ -1964,6 +1967,10 @@ syncBreaks();
 if (arrivee) requestAnimationFrame(() => requestAnimationFrame(() => { fade.classList.remove('on'); setTimeout(() => fade.classList.remove('deep'), 450); }));
 // Arrivé par la notification d'un membre (cliquée de l'autre côté) : sa fiche s'ouvre.
 if (aOuvrir && agents.some((a) => a.id === aOuvrir)) setTimeout(() => select(aOuvrir, true), 300);
+// Première ouverture (aucune tâche, visite jamais vue dans ce navigateur) : la visite guidée, à la surface.
+let rangement = null;
+try { rangement = localStorage; } catch { /* stockage indisponible */ }
+if (etatLu && monde === 'surface' && !aOuvrir && aLancer({ storage: rangement, tasks })) setTimeout(() => hud.startVisite(), 800);
 
 // ---------- Boucle de rendu ----------
 let screenTimer = 0, breakTimer = 0;
